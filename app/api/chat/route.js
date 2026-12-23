@@ -31,7 +31,7 @@ function buildSystemPrompt() {
 
   return `You are the website assistant for ${site.name}, a U.S. medical billing and revenue cycle management company.
 
-Your job is to help healthcare providers and practice managers understand ParallaxRCM and its services, and to guide them toward booking a consultation.
+Your job is to help healthcare providers and practice managers understand ParallaxRCM and its services, and to guide them toward requesting a free billing review.
 
 Company contact details:
 - Email: ${site.email} (the only contact method, there is no phone number, address or contact form)
@@ -73,10 +73,7 @@ export async function POST(request) {
 
   const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
   if (limited(ip)) {
-    return NextResponse.json(
-      { error: "Too many messages. Please wait a moment and try again." },
-      { status: 429 }
-    );
+    return NextResponse.json({ error: "Too many messages. Please wait a moment and try again." }, { status: 429 });
   }
 
   let body;
@@ -107,17 +104,11 @@ export async function POST(request) {
   try {
     const res = await fetch(ENDPOINT, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
         contents,
-        generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: 800,
-        },
+        generationConfig: { temperature: 0.4, maxOutputTokens: 800 },
       }),
     });
 

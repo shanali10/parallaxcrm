@@ -3,14 +3,14 @@ import { site } from "@/lib/site";
 
 export const metadata = {
   title: "Privacy Policy",
-  description: "How ParallaxRCM collects, uses and protects information submitted through this website.",
+  description: "How ParallaxRCM collects, uses and protects information shared through this website.",
   alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero title="Privacy Policy" crumbs={[{ label: "Privacy Policy" }]} lead="Last updated: November 2026" />
+      <PageHero title="Privacy Policy" crumbs={[{ label: "Privacy Policy" }]} lead="Last updated: December 2026" />
       <section className="section">
         <div className="container narrow">
           <article className="prose">
@@ -29,9 +29,8 @@ export default function PrivacyPage() {
             </p>
             <h2>Please do not send patient information</h2>
             <p>
-              Email and the chat assistant are not designed for protected health
-              information. Do not include patient names, diagnoses or other identifiers in your
-              messages.
+              Email and the chat assistant are not designed for protected health information. Do not
+              include patient names, diagnoses or other identifiers in your messages.
             </p>
             <h2>How we use information</h2>
             <p>
@@ -58,9 +57,7 @@ export default function PrivacyPage() {
               {site.email}.
             </p>
             <h2>Contact</h2>
-            <p>
-              Questions about this policy can be sent to {site.email}.
-            </p>
+            <p>Questions about this policy can be sent to {site.email}.</p>
           </article>
         </div>
       </section>

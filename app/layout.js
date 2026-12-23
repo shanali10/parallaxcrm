@@ -27,7 +27,7 @@ export const metadata = {
   },
   description:
     "ParallaxRCM provides end to end medical billing, coding, credentialing and revenue cycle management for U.S. healthcare practices.",
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
   openGraph: {
     type: "website",
     siteName: site.name,
@@ -61,10 +61,7 @@ export default function RootLayout({ children }) {
         <main id="main">{children}</main>
         <Footer />
         <ChatWidget />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       </body>
     </html>
   );

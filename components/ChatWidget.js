@@ -95,12 +95,7 @@ export default function ChatWidget() {
               <strong>ParallaxRCM assistant</strong>
               <span>Ask about billing services</span>
             </div>
-            <button
-              type="button"
-              className="chat-close"
-              onClick={() => setOpen(false)}
-              aria-label="Close chat"
-            >
+            <button type="button" className="chat-close" onClick={() => setOpen(false)} aria-label="Close chat">
               <Icon name="close" size={20} />
             </button>
           </header>

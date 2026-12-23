@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Link href="/" className="brand brand-light" aria-label={`${site.name} home`}>
-            <LogoMark size={38} />
+            <LogoMark size={44} />
             <span className="brand-text">
               Parallax<span>RCM</span>
             </span>
@@ -63,15 +63,9 @@ export default function Footer() {
             &copy; {year} {site.name}. All rights reserved.
           </p>
           <ul>
-            <li>
-              <Link href="/privacy-policy">Privacy Policy</Link>
-            </li>
-            <li>
-              <Link href="/terms-and-conditions">Terms and Conditions</Link>
-            </li>
-            <li>
-              <Link href="/blog">Blog</Link>
-            </li>
+            <li><Link href="/privacy-policy">Privacy Policy</Link></li>
+            <li><Link href="/terms-and-conditions">Terms and Conditions</Link></li>
+            <li><Link href="/blog">Blog</Link></li>
           </ul>
         </div>
       </div>

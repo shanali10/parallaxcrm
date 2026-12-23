@@ -13,7 +13,7 @@ export default function TermsPage() {
       <PageHero
         title="Terms and Conditions"
         crumbs={[{ label: "Terms and Conditions" }]}
-        lead="Last updated: November 2026"
+        lead="Last updated: December 2026"
       />
       <section className="section">
         <div className="container narrow">

@@ -35,8 +35,7 @@ export default function Header() {
   }, [open]);
 
   const isActive = (href) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const servicesActive =
-    serviceLinks.some((l) => pathname === l.href) || pathname === "/services";
+  const servicesActive = serviceLinks.some((l) => pathname === l.href) || pathname === "/services";
 
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
@@ -52,7 +51,7 @@ export default function Header() {
       <div className="navbar">
         <div className="container navbar-inner">
           <Link href="/" className="brand" aria-label={`${site.name} home`}>
-            <LogoMark size={38} />
+            <LogoMark size={44} />
             <span className="brand-text">
               Parallax<span>RCM</span>
             </span>
@@ -61,14 +60,10 @@ export default function Header() {
           <nav className="nav-desktop" aria-label="Primary">
             <ul>
               <li>
-                <Link href="/" className={isActive("/") ? "active" : ""}>
-                  Home
-                </Link>
+                <Link href="/" className={isActive("/") ? "active" : ""}>Home</Link>
               </li>
               <li>
-                <Link href="/about-us" className={isActive("/about-us") ? "active" : ""}>
-                  About Us
-                </Link>
+                <Link href="/about-us" className={isActive("/about-us") ? "active" : ""}>About Us</Link>
               </li>
               <li
                 className={`has-mega${megaClosed ? " is-closed" : ""}`}
@@ -115,14 +110,10 @@ export default function Header() {
                 </div>
               </li>
               <li>
-                <Link href="/blog" className={isActive("/blog") ? "active" : ""}>
-                  Blog
-                </Link>
+                <Link href="/blog" className={isActive("/blog") ? "active" : ""}>Blog</Link>
               </li>
               <li>
-                <Link href="/contact-us" className={isActive("/contact-us") ? "active" : ""}>
-                  Contact Us
-                </Link>
+                <Link href="/contact-us" className={isActive("/contact-us") ? "active" : ""}>Contact Us</Link>
               </li>
             </ul>
           </nav>
@@ -147,12 +138,8 @@ export default function Header() {
       <div id="mobile-nav" className={`mobile-nav${open ? " open" : ""}`} hidden={!open}>
         <nav aria-label="Mobile">
           <ul>
-            <li>
-              <Link href="/">Home</Link>
-            </li>
-            <li>
-              <Link href="/about-us">About Us</Link>
-            </li>
+            <li><Link href="/">Home</Link></li>
+            <li><Link href="/about-us">About Us</Link></li>
             <li>
               <button
                 type="button"
@@ -165,13 +152,9 @@ export default function Header() {
               </button>
               {mobileSection === "services" && (
                 <ul className="mobile-sub">
-                  <li>
-                    <Link href="/services">All services</Link>
-                  </li>
+                  <li><Link href="/services">All services</Link></li>
                   {serviceLinks.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href}>{l.label}</Link>
-                    </li>
+                    <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
                   ))}
                 </ul>
               )}
@@ -181,9 +164,7 @@ export default function Header() {
                 type="button"
                 className="mobile-acc"
                 aria-expanded={mobileSection === "specialties"}
-                onClick={() =>
-                  setMobileSection(mobileSection === "specialties" ? null : "specialties")
-                }
+                onClick={() => setMobileSection(mobileSection === "specialties" ? null : "specialties")}
               >
                 Specialties
                 <Icon name="chevron" size={18} />
@@ -191,19 +172,13 @@ export default function Header() {
               {mobileSection === "specialties" && (
                 <ul className="mobile-sub">
                   {specialtyLinks.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href}>{l.label}</Link>
-                    </li>
+                    <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
                   ))}
                 </ul>
               )}
             </li>
-            <li>
-              <Link href="/blog">Blog</Link>
-            </li>
-            <li>
-              <Link href="/contact-us">Contact Us</Link>
-            </li>
+            <li><Link href="/blog">Blog</Link></li>
+            <li><Link href="/contact-us">Contact Us</Link></li>
           </ul>
           <Link href="/contact-us" className="btn btn-primary btn-block">
             Book a consultation
